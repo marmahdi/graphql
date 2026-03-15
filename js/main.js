@@ -28,7 +28,7 @@ buttons.forEach(button => {
 
   button.addEventListener("click", async () => {
 
-    
+
     buttons.forEach(btn => btn.classList.remove("active"))
     button.classList.add("active")
 
@@ -39,8 +39,8 @@ buttons.forEach(button => {
     document.getElementById(tabName).classList.add("active")
 
     if (tabLoaders[tabName]) {
-  await tabLoaders[tabName](userId)
-}
+      await tabLoaders[tabName](userId)
+    }
 
 
   })

@@ -2,7 +2,7 @@ import { graphqlRequest } from "./graphql.js"
 
 export async function loadXP(userId) {
 
-const query = `
+  const query = `
 {
   transaction(
     where: {
@@ -19,6 +19,7 @@ const query = `
     order_by: { createdAt: asc }
   ) {
     amount
+    objectId
     createdAt
     path
     object {
@@ -26,14 +27,55 @@ const query = `
       type
     }
   }
+
+  result(
+    where: {
+      userId: { _eq: ${userId} }
+      grade: { _gte: 1 }
+    }
+  ) {
+    objectId
+  }
+
+  progress(
+    where: {
+      userId: { _eq: ${userId} }
+      grade: { _gte: 1 }
+    }
+  ) {
+    objectId
+  }
 }
 `
-
 
   const data = await graphqlRequest(query)
 
   const transactions = data.data.transaction
-  processXP(transactions)
+  const results = data.data.result
+  const progress = data.data.progress
+
+  // all passed project IDs
+  const passedIds = new Set([
+    ...results.map(r => r.objectId),
+    ...progress.map(p => p.objectId)
+  ])
+
+  // remove failed projects
+  const validTransactions = transactions.filter(t => {
+
+    if (t.amount <= 0) return false
+
+    const type = t.object?.type
+
+    // exercises are always valid
+    if (type === "exercise") return true
+
+    // project/piscine must exist in passed results
+    return passedIds.has(t.objectId)
+
+  })
+
+  processXP(validTransactions)
 
 }
 
@@ -50,22 +92,22 @@ function processXP(transactions) {
 
   transactions.forEach(t => {
 
-  if (t.amount <= 0) return
+    if (t.amount <= 0) return
 
-  totalXP += t.amount
+    totalXP += t.amount
 
-  const date = new Date(t.createdAt)
+    const date = new Date(t.createdAt)
 
-  if (date >= weekAgo) {
-    weekXP += t.amount
-  }
+    if (date >= weekAgo) {
+      weekXP += t.amount
+    }
 
-  xpProgress.push({
-    date,
-    xp: totalXP
+    xpProgress.push({
+      date,
+      xp: totalXP
+    })
+
   })
-
-})
 
   displayXPStats(totalXP, weekXP)
 
@@ -115,7 +157,7 @@ function drawXPGraph(data) {
   title.setAttribute("y", 35);
   title.setAttribute("text-anchor", "middle");
   title.setAttribute("font-size", "22");
-  title.setAttribute("fill", "#1a202c"); 
+  title.setAttribute("fill", "#1a202c");
   title.setAttribute("font-weight", "700");
   title.textContent = "XP Earned Over Time";
   svg.appendChild(title);
@@ -123,7 +165,7 @@ function drawXPGraph(data) {
   // ---------- HORIZONTAL GRID & Y-AXIS LABELS ----------
   for (let i = 0; i <= gridLines; i++) {
     const y = padding.top + chartH - (i / gridLines) * chartH;
-    
+
     const line = document.createElementNS("http://www.w3.org/2000/svg", "line");
     line.setAttribute("x1", padding.left);
     line.setAttribute("x2", padding.left + chartW);
@@ -138,7 +180,7 @@ function drawXPGraph(data) {
     label.setAttribute("y", y + 4);
     label.setAttribute("text-anchor", "end");
     label.setAttribute("font-size", "13");
-    label.setAttribute("fill", "#718096"); 
+    label.setAttribute("fill", "#718096");
     label.textContent = `${i * 100} KB`;
     svg.appendChild(label);
   }
@@ -209,10 +251,10 @@ function drawXPGraph(data) {
 
   // ---------- LINE ----------
   const points = data.map(d => {
-      const x = padding.left + ((d.date - startDate) / timeRange) * chartW;
-      const y = padding.top + chartH - (d.xp / maxXPScaled) * chartH;
-      return `${x},${y}`;
-    }).join(" ");
+    const x = padding.left + ((d.date - startDate) / timeRange) * chartW;
+    const y = padding.top + chartH - (d.xp / maxXPScaled) * chartH;
+    return `${x},${y}`;
+  }).join(" ");
 
   const polyline = document.createElementNS("http://www.w3.org/2000/svg", "polyline");
   polyline.setAttribute("points", points);

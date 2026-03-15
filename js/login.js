@@ -9,8 +9,6 @@ form.addEventListener("submit", async (e) => {
   const username = usernameInput.value.trim()
   const password = passwordInput.value.trim()
 
-  /* ---------- FRONTEND VALIDATION ---------- */
-
   if (!username || !password) {
     showError("Username and password are required.")
     return

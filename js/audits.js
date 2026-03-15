@@ -236,6 +236,7 @@ function displayAudits(audits, userId) {
     ${rows.join("")}
   `
 }
+
 // ----------------------
 // Draw audits graph
 // ----------------------

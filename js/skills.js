@@ -1,7 +1,7 @@
 import { graphqlRequest } from "./graphql.js"
 
 export async function loadSkills(userId) {
-    const query = `
+  const query = `
   {
     transaction(
       where: {
@@ -15,30 +15,30 @@ export async function loadSkills(userId) {
     }
   }
   `
-    const data = await graphqlRequest(query)
-    const transactions = data.data.transaction
-    const skills = organizeSkills(transactions)
+  const data = await graphqlRequest(query)
+  const transactions = data.data.transaction
+  const skills = organizeSkills(transactions)
 
-    displaySkills(skills)
-    drawSkillsGraph(skills)
+  displaySkills(skills)
+  drawSkillsGraph(skills)
 }
 
 // skills.js
 
 function organizeSkills(transactions) {
-    const skills = {}
-    transactions.forEach(t => {
-        // Reverted: Keep the hyphen (e.g., "skill_front-end" becomes "FRONT-END")
-        const skillName = t.type.replace("skill_", "").toUpperCase().trim()
-        
-        if (!skillName) return
-        if (!skills[skillName]) {
-            skills[skillName] = { amount: 0, projects: 0 }
-        }
-        skills[skillName].amount += t.amount || 0
-        skills[skillName].projects += 1 
-    })
-    return skills
+  const skills = {}
+  transactions.forEach(t => {
+    // Reverted: Keep the hyphen (e.g., "skill_front-end" becomes "FRONT-END")
+    const skillName = t.type.replace("skill_", "").toUpperCase().trim()
+
+    if (!skillName) return
+    if (!skills[skillName]) {
+      skills[skillName] = { amount: 0, projects: 0 }
+    }
+    skills[skillName].amount += t.amount || 0
+    skills[skillName].projects += 1
+  })
+  return skills
 }
 
 function displaySkills(skills) {
@@ -50,7 +50,7 @@ function displaySkills(skills) {
     .forEach(([skill, data]) => {
       const div = document.createElement("div")
       div.className = "skill-item"
-      const projectText = data.projects === 1 ? "project" : "projects" 
+      const projectText = data.projects === 1 ? "project" : "projects"
       div.innerHTML = `
         <strong>${skill}</strong>
         <span class="skill-count">${data.projects} ${projectText}</span>
@@ -61,11 +61,11 @@ function displaySkills(skills) {
 
 function drawSkillsGraph(skills) {
   const svg = document.getElementById("skills-chart");
-  svg.innerHTML = ""; 
+  svg.innerHTML = "";
 
   const entries = Object.entries(skills)
     .sort((a, b) => b[1].amount - a[1].amount)
-    .slice(0, 8); 
+    .slice(0, 8);
 
   const vSize = 500;
   svg.setAttribute("viewBox", `0 0 ${vSize} ${vSize}`);
@@ -148,8 +148,8 @@ function drawSkillsGraph(skills) {
     text.setAttribute("fill", "#4a5568");
 
     // Split ONLY by space. This keeps "FRONT-END" as one word on one line.
-    const words = skill.split(" "); 
-    
+    const words = skill.split(" ");
+
     const lineHt = 14;
     const startY = words.length > 1 ? y - (lineHt * (words.length - 1)) / 2 : y;
 
@@ -157,7 +157,7 @@ function drawSkillsGraph(skills) {
       const tspan = document.createElementNS("http://www.w3.org/2000/svg", "tspan");
       tspan.setAttribute("x", x);
       tspan.setAttribute("y", startY + (index * lineHt));
-      
+
       const cos = Math.cos(angle);
       if (Math.abs(cos) < 0.1) tspan.setAttribute("text-anchor", "middle");
       else if (cos > 0) tspan.setAttribute("text-anchor", "start");
