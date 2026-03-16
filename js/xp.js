@@ -54,13 +54,11 @@ export async function loadXP(userId) {
   const results = data.data.result
   const progress = data.data.progress
 
-  // all passed project IDs
   const passedIds = new Set([
     ...results.map(r => r.objectId),
     ...progress.map(p => p.objectId)
   ])
 
-  // remove failed projects
   const validTransactions = transactions.filter(t => {
 
     if (t.amount <= 0) return false
@@ -70,7 +68,7 @@ export async function loadXP(userId) {
     // exercises are always valid
     if (type === "exercise") return true
 
-    // project/piscine must exist in passed results
+    //user passed this project or piscine
     return passedIds.has(t.objectId)
 
   })
@@ -130,8 +128,7 @@ function drawXPGraph(data) {
   if (!svg || data.length === 0) return;
   svg.innerHTML = "";
 
-  // 1. Establish a logical coordinate system (ViewBox)
-  // This allows the graph to scale perfectly on any screen size.
+  //allows the graph to scale perfectly on any screen size.
   const vWidth = 1000;
   const vHeight = 420;
   svg.setAttribute("viewBox", `0 0 ${vWidth} ${vHeight}`);
@@ -151,7 +148,6 @@ function drawXPGraph(data) {
 
   const gridLines = maxKB / 100;
 
-  // ---------- TITLE ----------
   const title = document.createElementNS("http://www.w3.org/2000/svg", "text");
   title.setAttribute("x", vWidth / 2);
   title.setAttribute("y", 35);
@@ -162,7 +158,6 @@ function drawXPGraph(data) {
   title.textContent = "XP Earned Over Time";
   svg.appendChild(title);
 
-  // ---------- HORIZONTAL GRID & Y-AXIS LABELS ----------
   for (let i = 0; i <= gridLines; i++) {
     const y = padding.top + chartH - (i / gridLines) * chartH;
 
@@ -185,7 +180,6 @@ function drawXPGraph(data) {
     svg.appendChild(label);
   }
 
-  // ---------- AXES ----------
   const xAxis = document.createElementNS("http://www.w3.org/2000/svg", "line");
   xAxis.setAttribute("x1", padding.left);
   xAxis.setAttribute("x2", padding.left + chartW);
@@ -204,7 +198,6 @@ function drawXPGraph(data) {
   yAxis.setAttribute("stroke-width", "2");
   svg.appendChild(yAxis);
 
-  // ---------- X AXIS MARKERS ----------
   const ticks = 5;
   for (let i = 0; i <= ticks; i++) {
     const ratio = i / ticks;

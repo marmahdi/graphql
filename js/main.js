@@ -15,6 +15,7 @@ let userId = null
 const buttons = document.querySelectorAll(".tab-btn")
 const tabs = document.querySelectorAll(".tab-content")
 
+//maps tab names (strings) to their respective functions
 const tabLoaders = {
   audits: loadAudits,
   skills: loadSkills,
@@ -47,10 +48,6 @@ buttons.forEach(button => {
 
 })
 
-// ----------------------
-// Get current user id
-// ----------------------
-
 async function getUserId() {
 
   const query = `
@@ -79,11 +76,9 @@ async function init() {
 const logoutBtn = document.getElementById("logout")
 if (logoutBtn) {
   logoutBtn.addEventListener("click", () => {
-    // Clear user session / token
     localStorage.removeItem("token")
     userId = null
 
-    // Redirect to login page
     window.location.href = "/index.html"
   })
 }

@@ -1,15 +1,7 @@
-/* * {
-  border: 2px solid red;
-} */
-
 body {
   margin: 0;
   font-family: Arial, Helvetica, sans-serif;
   background: #eef2f7;
-  /* background:
-    radial-gradient(ellipse at 30% 20%, #e8eefb 0%, transparent 50%),
-    radial-gradient(ellipse at 70% 80%, #e6f9f0 0%, transparent 50%),
-    #f5f6f8; */
   margin-bottom: 30px;
 }
 
@@ -30,39 +22,33 @@ Login page
     #f4f6fb; */
 }
 
-/* Card */
-
 .login-card {
   background: #ffffff;
   border: 1px solid #dde1e8;
   border-radius: 14px;
-  box-shadow: 0 12px 35px rgba(0,0,0,0.08);
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.08);
   padding: 3rem 2.7rem;
   width: 100%;
   max-width: 400px;
   text-align: center;
   position: relative;
-overflow: hidden;
-min-height: 490px;
+  overflow: hidden;
+  min-height: 490px;
 
-display: flex;
+  display: flex;
   flex-direction: column;
   justify-content: center;
 }
 
-.login-card::before{
-  content:"";
-  position:absolute;
-  inset:0;
-  background:linear-gradient(
-      120deg,
-      rgba(255,255,255,0.4),
-      transparent 40%
-  );
-  pointer-events:none;
+.login-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg,
+      rgba(255, 255, 255, 0.4),
+      transparent 40%);
+  pointer-events: none;
 }
-
-/* Logo */
 
 .login-logo {
   margin-bottom: 1rem;
@@ -72,17 +58,9 @@ display: flex;
   width: 70px;
   height: auto;
 
-  /* recolor image to theme */
-  filter: 
-    brightness(0) 
-    saturate(100%) 
-    invert(35%) 
-    sepia(12%) 
-    saturate(2200%) 
-    hue-rotate(195deg);
+  filter:
+    brightness(0) saturate(100%) invert(35%) sepia(12%) saturate(2200%) hue-rotate(195deg);
 }
-
-/* Title */
 
 .login-card h1 {
   font-family: 'IBM Plex Sans', sans-serif;
@@ -97,8 +75,6 @@ display: flex;
   font-size: 0.9rem;
   margin-bottom: 2rem;
 }
-
-/* Form */
 
 .form-group {
   margin-bottom: 1.2rem;
@@ -115,8 +91,6 @@ display: flex;
   margin-bottom: 0.35rem;
   margin-top: 2rem;
 }
-
-/* Inputs */
 
 .form-group input {
   width: 100%;
@@ -138,8 +112,6 @@ display: flex;
   color: #8b919d;
 }
 
-/* Button */
-
 .btn-primary {
   display: block;
   width: 100%;
@@ -153,9 +125,8 @@ display: flex;
   color: #fff;
 
   cursor: pointer;
-  /* margin-top: 90px; */
   transition: all 0.2s ease;
-  margin: 2rem auto 0; 
+  margin: 2rem auto 0;
 }
 
 .btn-primary:hover {
@@ -171,8 +142,6 @@ display: flex;
 .btn-primary {
   box-sizing: border-box;
 }
-
-/* Error */
 
 #login-error {
   margin-top: 1rem;
@@ -235,34 +204,70 @@ navigation bar
   background: #cfd8e6;
 }
 
+.top-bar {
+  margin: 30px auto;
+  padding: 8px 12px;
+
+  width: fit-content;
+
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  align-items: center;
+
+  background: #ffffff;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+  border: 1px solid rgba(221, 225, 232, 0.5);
+}
+
+.tab-btn {
+  border: none;
+  padding: 10px 22px;
+
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+
+  border-radius: 14px;
+  background: transparent;
+  color: #5c6370;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.tab-btn:hover {
+  background: #f1f4f9;
+  color: #5b6fa8;
+}
+
 /* SELECTED TAB */
 .tab-btn.active {
   background: #5b6fa8;
   color: white;
-
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+  box-shadow: 0 4px 12px rgba(91, 111, 168, 0.25);
 }
 
 #logout {
   border: none;
+  padding: 10px 22px;
+  margin-left: 10px;
 
-  padding: 10px 20px;
+  font-size: 15px;
+  font-weight: 600;
+  border-radius: 14px;
 
-  font-size: 16px;
-  font-weight: 500;
-
-  border-radius: 10px;
-
-  background: #e6a4a4;
+  background: #fdeaea;
   color: #4b1e1e;
 
   cursor: pointer;
-
   transition: all 0.25s ease;
 }
 
 #logout:hover {
-  background: #dc8e8e;
+  background: #e6a4a4;
+  color: black;
+  transform: translateY(-1px);
 }
 
 .container {
@@ -274,7 +279,6 @@ navigation bar
 .tab-content {
   display: none;
   margin-top: 20px;
-  /* padding: 20px; */
 }
 
 .tab-content.active {
@@ -339,8 +343,6 @@ Audits TAB
   border-radius: 10px;
 }
 
-/* gradient fills */
-
 .done-fill {
   background: #607f97;
 }
@@ -370,16 +372,7 @@ Audits TAB
   font-size: 19px;
   font-weight: 600;
   color: #344055;
-  /* margin-bottom:15px; */
 }
-
-/* .audit-row{
-    display:grid;
-    grid-template-columns:1fr 1fr auto;
-    padding:10px 0;
-    border-bottom:1px solid #d6ddee;
-    font-size:14px;
-} */
 
 .audit-row {
   background: #ffffff;
@@ -398,10 +391,12 @@ Audits TAB
   flex-wrap: wrap;
   gap: 0.5rem;
   margin: 10px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .audit-row:hover {
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.07);
+  transform: translateY(-3px);
 }
 
 #audit-graph {
@@ -416,9 +411,9 @@ Audits TAB
 }
 
 #audit-chart {
-  width: 100%;       /* Fill the container */
-  height: auto;      /* Maintain aspect ratio */
-  max-width: 600px;  /* Prevents the graph from becoming massive on desktop */
+  width: 100%;
+  height: auto;
+  max-width: 600px;
   display: block;
   margin: 0 auto;
 }
@@ -470,20 +465,14 @@ Audits TAB
   justify-self: center;
 }
 
-/* scrollbar width */
-
 #audit-list::-webkit-scrollbar {
   width: 8px;
 }
-
-/* scrollbar background (track) */
 
 #audit-list::-webkit-scrollbar-track {
   background: #d6ddee;
   border-radius: 10px;
 }
-
-/* draggable part */
 
 #audit-list::-webkit-scrollbar-thumb {
   background: #b8c0d6;
@@ -495,13 +484,13 @@ Audits TAB
   #audit-graph {
     padding: 10px;
   }
-  
+
   .audit-ratio-value {
-    font-size: 50px; /* Shrink the big ratio number on mobile */
+    font-size: 50px;
   }
 
   .audit-progress-row {
-    grid-template-columns: 70px 1fr 60px; /* Tighten the progress bars */
+    grid-template-columns: 70px 1fr 60px;
     font-size: 14px;
   }
 }
@@ -509,7 +498,6 @@ Audits TAB
 /*******************
 Skills TAB
 *******************/
-/* Container for the whole tab */
 #skills.active {
   display: flex;
   align-items: center;
@@ -523,22 +511,22 @@ Skills TAB
   flex-direction: row;
   gap: 30px;
   width: 100%;
-  max-width: 90%; /* Increased to give both boxes enough room side-by-side */
-  align-items: stretch; 
+  max-width: 90%;
+  align-items: stretch;
   height: 550px;
   margin: 0 auto;
 }
 
-/* LEFT SIDE: List */
+
 .skills-list-section {
-  flex: 1; /* Equal weight */
+  flex: 1;
   background: white;
   padding: 30px;
   border-radius: 20px;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
   display: flex;
   flex-direction: column;
-  min-width: 0; /* Important for equal flex stretching */
+  min-width: 0;
 }
 
 .skill-title {
@@ -546,17 +534,14 @@ Skills TAB
   color: #1a202c;
   margin-bottom: 25px;
   font-weight: 700;
-  /* border-left: 5px solid #5b6fa8; */
-  /* padding-left: 15px; */
-  flex-shrink: 0; 
+  flex-shrink: 0;
 }
 
 #skills-list {
   flex-grow: 1;
   overflow-y: auto;
-  /* padding-right: 10px; */
   display: flex;
-  flex-direction: column; /* Stacked list for a clean look */
+  flex-direction: column;
   gap: 14px;
 }
 
@@ -599,12 +584,12 @@ Skills TAB
   border-radius: 20px;
   font-weight: 600;
 
-  border: 1px solid transparent; 
+  border: 1px solid transparent;
   transition: all 0.3s ease;
 }
 
 .skill-item:hover .skill-count {
-  border-color: #5b6fa8;  /* The blue color used in your graph */
+  border-color: #5b6fa8;
 }
 
 #skills-list::-webkit-scrollbar {
@@ -622,12 +607,11 @@ Skills TAB
 }
 
 #skills-list::-webkit-scrollbar-thumb:hover {
-  background: #5b6fa8; /* Darker on hover */
+  background: #5b6fa8;
 }
 
-/* RIGHT SIDE: Graph */
 .skills-graph-section {
-  flex: 1; /* Equal weight */
+  flex: 1;
   background: white;
   padding: 20px;
   border-radius: 20px;
@@ -636,21 +620,18 @@ Skills TAB
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  min-width: 0; /* Important for equal flex stretching */
+  min-width: 0;
 }
 
 #skills-chart {
   width: 100%;
   height: 100%;
-  /* Removed fixed max-width to allow it to fill its equal-sized container */
 }
-
-/* --- RESPONSIVITY --- */
 
 @media (max-width: 1100px) {
   .skills-container {
-    flex-direction: column; /* Stack vertically */
-    height: auto; 
+    flex-direction: column;
+    height: auto;
     align-items: center;
     gap: 20px;
   }
@@ -658,7 +639,7 @@ Skills TAB
   .skills-list-section {
     order: 1;
     width: 100%;
-    height: 400px; /* Give the list a fixed height on mobile so it scrolls */
+    height: 400px;
   }
 
   .skills-graph-section {
@@ -673,6 +654,7 @@ Skills TAB
   .skill-title {
     font-size: 1.2rem;
   }
+
   .skill-item {
     padding: 12px 15px;
   }
@@ -687,12 +669,11 @@ XP TAB
   display: flex;
   flex-direction: column;
   gap: 30px;
-  padding: 10px 20px 40px 20px; 
+  padding: 10px 20px 40px 20px;
   box-sizing: border-box;
   margin-top: 0;
 }
 
-/* The New White Box for Stats */
 .xp-overview-section {
   background: white;
   padding: 30px;
@@ -708,49 +689,43 @@ XP TAB
   margin-top: 0;
 }
 
-/* The row containing the blue cards */
 .xp-stats {
   display: flex;
   gap: 25px;
   flex-wrap: wrap;
 }
 
-/* Preserving your Blue Cards style */
 .xp-card {
   flex: 1 1 300px;
-  background: #e7ecf6; /* Your signature blue */
+  background: #e7ecf6;
   border-radius: 14px;
   padding: 20px;
   display: flex;
   flex-direction: column;
   text-align: center;
-  box-shadow: 0 5px 12px rgba(0,0,0,0.05);
+  box-shadow: 0 5px 12px rgba(0, 0, 0, 0.05);
 
   transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
 
 }
 
 .xp-card:hover {
-  transform: translateY(-8px); /* Lifts the card */
-  box-shadow: 0 15px 35px rgba(91, 111, 168, 0.15); /* Soft blue shadow */
+  transform: translateY(-8px);
+  box-shadow: 0 15px 35px rgba(91, 111, 168, 0.15);
 }
 
-/* .xp-card:hover h3 {
-  color: #5b6fa8;
-} */
-
-#total-xp, #week-xp {
+#total-xp,
+#week-xp {
   margin: 15px 0;
-  font-size: 40px; /* Slightly adjusted for fit */
+  font-size: 40px;
   font-weight: 700;
-  background: linear-gradient(90deg,#4f58ff,#68d336);
+  background: linear-gradient(90deg, #4f58ff, #68d336);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
-/* UPDATED: Graph Card now White */
 .xp-graph-card {
-  background: white; 
+  background: white;
   border-radius: 24px;
   padding: 30px;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
@@ -763,21 +738,6 @@ XP TAB
   width: 100%;
   display: block;
 }
-
-/* Responsivity */
-/* @media (max-width: 768px) {
-  .xp-stats {
-    flex-direction: column;
-  }
-  #total-xp, #week-xp {
-    font-size: 32px;
-  }
-} */
-
-
-
-
-
 
 .xp-card h3 {
   margin: 0;
@@ -792,348 +752,331 @@ XP TAB
   font-size: 45px;
   font-weight: 700;
 
-  background: linear-gradient(90deg,#4f58ff,#68d336);
+  background: linear-gradient(90deg, #4f58ff, #68d336);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 
-  text-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
 }
-
-
-
-/* .xp-title {
-  font-size: 22px;
-  font-weight: 600;
-  color: #344055;
-  margin-bottom: 20px;
-} */
-
-/* graph centering */
-
-
 
 /*******************
 Profile TAB - header
 *******************/
 
 .profile-card {
-    background: #ffffff;
-    border-radius: 20px;
-    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
-    width: calc(100% - 40px); 
-    max-width: 700px;
-    overflow: hidden; /* Changed to hidden to clip waves to border-radius */
-    position: relative;
-    margin: 20px auto;
-    overflow: hidden; /* Clips waves to the card corners */
-    position: relative;
+  background: #ffffff;
+  border-radius: 20px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+  width: calc(100% - 40px);
+  max-width: 700px;
+  overflow: hidden;
+  position: relative;
+  margin: 20px auto;
+  overflow: hidden;
+  position: relative;
 
-    box-sizing: border-box;
+  box-sizing: border-box;
 }
 
 .profile-content {
-    display: flex;
-    align-items: center;
-    padding: 40px;
-    position: relative;
-    z-index: 5;
-    box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  padding: 40px;
+  position: relative;
+  z-index: 5;
+  box-sizing: border-box;
 }
 
 .avatar-container {
-    flex-shrink: 0;
-    margin-right: 30px;
-    /* position: relative;
-    z-index: 3; */
+  flex-shrink: 0;
+  margin-right: 30px;
 }
 
 .avatar {
-    width: 160px;
-    height: 160px;
-    border-radius: 50%;
-    overflow: hidden;
-    border: 4px solid #ffffff;
-    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 4px solid #ffffff;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
 }
 
 .avatar img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    /* display: block; */
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 .profile-info {
-    flex: 1;
+  flex: 1;
 }
 
 #profile-fullname {
-    font-size: 32px; /* Slightly smaller base size for better fit */
-    font-weight: 700;
-    color: #1a3a52;
-    margin: 0 0 5px 0;
-    line-height: 1.3;
+  font-size: 32px;
+  font-weight: 700;
+  color: #1a3a52;
+  margin: 0 0 5px 0;
+  line-height: 1.3;
 }
 
 #profile-username {
-    font-size: 18px;
-    color: #4a5568;
-    margin: 0;
-    /* font-weight: 500; */
+  font-size: 18px;
+  color: #4a5568;
+  margin: 0;
 }
 
 .divider {
-    height: 1px;
-    background: linear-gradient(90deg, #e2e8f0 0%, transparent 100%);
-    margin: 15px 0;
+  height: 1px;
+  background: linear-gradient(90deg, #e2e8f0 0%, transparent 100%);
+  margin: 15px 0;
 }
 
 #profile-id {
-    font-size: 14px;
-    color: #64748b;
-    font-weight: 600;
-    /* margin: 0; */
+  font-size: 14px;
+  color: #64748b;
+  font-weight: 600;
 }
 
 .wave-decoration {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    width: 100%;
-    height: 120px; /* Reduced height so it doesn't overlap text on mobile */
-    z-index: 1;
-    pointer-events: none;
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 120px;
+  z-index: 1;
+  pointer-events: none;
 }
 
 .wave-decoration svg {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    width: 100%;
-    height: auto;
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: auto;
 }
 
-/* Light wave (back) */
 .wave-decoration svg:first-child {
-    opacity: 0.6;
-    bottom: 10px;
+  opacity: 0.6;
+  bottom: 10px;
 }
-
-/* --- RESPONSIVITY --- */
 
 @media (max-width: 650px) {
-    .profile-card {
-        margin: 20px auto;
-    }
+  .profile-card {
+    margin: 20px auto;
+  }
 
-    .profile-content {
-        flex-direction: column; /* Stack Avatar and Info */
-        text-align: center;
-        padding: 30px 20px 50px 20px; /* Bottom padding increased to clear waves */
-    }
+  .profile-content {
+    flex-direction: column;
+    text-align: center;
+    padding: 30px 20px 50px 20px;
+  }
 
-    .avatar-container {
-        margin-right: 0;
-        margin-bottom: 20px;
-    }
+  .avatar-container {
+    margin-right: 0;
+    margin-bottom: 20px;
+  }
 
-    .avatar {
-        width: 130px;
-        height: 130px;
-    }
+  .avatar {
+    width: 130px;
+    height: 130px;
+  }
 
-    #profile-fullname {
-        font-size: 26px;
-    }
+  #profile-fullname {
+    font-size: 26px;
+  }
 
-    #profile-username {
-        font-size: 16px;
-    }
+  #profile-username {
+    font-size: 16px;
+  }
 
-    .divider {
-        background: linear-gradient(90deg, transparent 0%, #e2e8f0 50%, transparent 100%);
-        margin: 12px auto;
-        width: 80%;
-    }
+  .divider {
+    background: linear-gradient(90deg, transparent 0%, #e2e8f0 50%, transparent 100%);
+    margin: 12px auto;
+    width: 80%;
+  }
 
-    .wave-decoration {
-        height: 70px;
-    }
+  .wave-decoration {
+    height: 70px;
+  }
 }
 
 /*******************
 Profile TAB - information
 *******************/
-/* Container for the profile info */
 #profile-info {
-    padding: 20px;
-    background-color: transparent;
+  padding: 20px;
+  background-color: transparent;
 }
 
-/* Grid for the small cards */
 .profile-main-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(260px, 1fr));
-    gap: 18px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(260px, 1fr));
+  gap: 18px;
 
-    max-width: 1100px;   /* prevents grid from stretching too wide */
-    margin: 0 auto 25px; /* centers grid + keeps edge spacing */
-    padding: 0 10px;     /* small breathing room near edges */
+  max-width: 1100px;
+  margin: 0 auto 25px;
+  padding: 0 10px;
 }
 
-/* Small Info Card Styling */
 .info-card {
-    background: #ffffff;
-    border-radius: 12px;
-    padding: 15px 20px;
-    display: flex;
-    align-items: center;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
-    transition: transform 0.2s;
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 15px 20px;
+  display: flex;
+  align-items: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  transition: transform 0.2s;
 }
 
 .info-card:hover {
-            transform: translateY(-2px);
-        }
+  transform: translateY(-2px);
+}
 
 .card-icon {
-    width: 40px;
-    height: 40px;
-    margin-right: 15px;
-    display: flex;
-    align-items: center;
+  width: 40px;
+  height: 40px;
+  margin-right: 15px;
+  display: flex;
+  align-items: center;
 }
 
 .card-icon svg {
-    width: 32px;
-    height: 32px;
-    fill: #1e3a5f;
+  width: 32px;
+  height: 32px;
+  fill: #1e3a5f;
 }
 
 .card-label {
-    font-weight: 700;
-    color: #1e3a5f;
-    font-size: 1rem;
-    margin-bottom: 2px;
+  font-weight: 700;
+  color: #1e3a5f;
+  font-size: 1rem;
+  margin-bottom: 2px;
 }
 
 .card-value {
-    color: #4a5568;
-    font-size: 0.9rem;
+  color: #4a5568;
+  font-size: 0.9rem;
 }
 
-/* Large Cards Bottom Section */
 .profile-bottom-section {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
-    gap: 20px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+  gap: 20px;
 
-    max-width: 1100px;   /* prevents stretching across the whole screen */
-    margin: 0 auto;      /* centers it */
-    padding: 0 10px;     /* space from screen edges */
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 10px;
 }
 
 .large-info-card {
-    background: #fff;
-    border-radius: 12px;
-    padding: 25px;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
-    min-height: 200px;
-    position: relative; /* Required for absolute positioning of the wave */
-    overflow: hidden;    /* Clips the wave to the card boundaries */
+  background: #fff;
+  border-radius: 12px;
+  padding: 25px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  min-height: 200px;
+  position: relative;
+  overflow: hidden;
 }
 
-.large-card-header, .list-container {
-    position: relative;
-    z-index: 5;
+.large-card-header,
+.list-container {
+  position: relative;
+  z-index: 5;
 }
 
-/* Position the wave SVG */
 .card-wave {
-    position: absolute;
-    bottom: -10px; /* Slight offset to ensure it reaches the bottom edge */
-    right: 0;
-    width: 100%;
-    z-index: 1;    /* Sits behind the text */
-    pointer-events: none; /* User can still click through it */
+  position: absolute;
+  bottom: -10px;
+  right: 0;
+  width: 100%;
+  z-index: 1;
+  pointer-events: none;
 }
 
-/* Address Card specific wave styling */
 .address-card .card-wave {
-    opacity: 0.8;
-    height: 100px;
+  opacity: 0.8;
+  height: 100px;
 }
 
-/* Emergency Card specific wave styling */
 .emergency-card .card-wave {
-    opacity: 0.4;
-    height: 120px;
+  opacity: 0.4;
+  height: 120px;
 }
 
 
 .large-card-header {
-    display: flex;
-    align-items: center;
-    margin-bottom: 20px;
-    border-bottom: 1px solid #edf2f7;
-    padding-bottom: 10px;
+  display: flex;
+  align-items: center;
+  margin-bottom: 20px;
+  border-bottom: 1px solid #edf2f7;
+  padding-bottom: 10px;
 }
 
 .large-card-header svg {
-    width: 28px;
-    height: 28px;
-    fill: #1e3a5f;
-    margin-right: 10px;
+  width: 28px;
+  height: 28px;
+  fill: #1e3a5f;
+  margin-right: 10px;
 }
 
 .large-card-header h2 {
-    font-size: 1.2rem;
-    color: #1e3a5f;
-    margin: 0;
+  font-size: 1.2rem;
+  color: #1e3a5f;
+  margin: 0;
 }
 
-/* List items inside large cards */
 .list-item {
-    display: flex;
-    align-items: center;
-    margin-bottom: 12px;
-    color: #4a5568;
-    font-size: 0.95rem;
+  display: flex;
+  align-items: center;
+  margin-bottom: 12px;
+  color: #4a5568;
+  font-size: 0.95rem;
 }
 
 .dot {
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-    margin-right: 12px;
-    flex-shrink: 0;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  margin-right: 12px;
+  flex-shrink: 0;
 }
 
-/* Dot Colors */
-.dot-blue-1 { background: #63b3ed; }
-.dot-blue-2 { background: #4299e1; }
-.dot-blue-3 { background: #2b6cb0; }
-.dot-blue-4 { background: #2c5282; }
+.dot-blue-1 {
+  background: #63b3ed;
+}
 
-.dot-orange-1 { background: #f6ad55; }
-.dot-orange-2 { background: #ed8936; }
-.dot-orange-3 { background: #f56565; }
+.dot-blue-2 {
+  background: #4299e1;
+}
 
-/* Responsive stacks */
-/* @media (max-width: 768px) {
-    .profile-bottom-section {
-        grid-template-columns: 1fr;
-    }
-} */
+.dot-blue-3 {
+  background: #2b6cb0;
+}
+
+.dot-blue-4 {
+  background: #2c5282;
+}
+
+.dot-orange-1 {
+  background: #f6ad55;
+}
+
+.dot-orange-2 {
+  background: #ed8936;
+}
+
+.dot-orange-3 {
+  background: #f56565;
+}
 
 @media (max-width: 1000px) {
-    .profile-main-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
+  .profile-main-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
 
 @media (max-width: 600px) {
-    .profile-main-grid {
-        grid-template-columns: 1fr;
-    }
+  .profile-main-grid {
+    grid-template-columns: 1fr;
+  }
 }

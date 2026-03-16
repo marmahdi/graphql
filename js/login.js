@@ -10,14 +10,15 @@ form.addEventListener("submit", async (e) => {
   const password = passwordInput.value.trim()
 
   if (!username || !password) {
-    showError("Username and password are required.")
+    setError("Username and password are required.")
     return
   }
 
-  const credentials = btoa(`${username}:${password}`)
+  const credentials = btoa(`${username}:${password}`) //encoding: Base64 format, used for basic authentication
 
   try {
 
+    // send credintials to the api endpoint
     const response = await fetch("https://learn.reboot01.com/api/auth/signin", {
       method: "POST",
       headers: {
@@ -26,18 +27,18 @@ form.addEventListener("submit", async (e) => {
     })
 
     if (!response.ok) {
-      showError("Invalid credentials. Please try again.")
+      setError("Invalid credentials. Please try again.")
       return
     }
 
-    const token = await response.json()
+    const token = await response.json() //parsing the JSON response
 
-    localStorage.setItem("token", token)
+    localStorage.setItem("token", token) //for future authenticated requests
 
     window.location.href = "profile.html"
 
   } catch (error) {
-    showError("Network error. Please try again.")
+    setError("Network error. Please try again.")
   }
 
 })
@@ -46,24 +47,11 @@ if (localStorage.getItem("token")) {
   window.location.href = "profile.html"
 }
 
-document.getElementById("username").addEventListener("input", clearError)
-document.getElementById("password").addEventListener("input", clearError)
+document.getElementById("username").addEventListener("input", () => setError())
+document.getElementById("password").addEventListener("input", () => setError())
 
-function clearError() {
-  const error = document.getElementById("login-error")
-  error.textContent = ""
-}
-
-function showError(message) {
-
-  let error = document.getElementById("login-error")
-
-  if (!error) {
-    error = document.createElement("p")
-    error.id = "login-error"
-    error.style.color = "red"
-    form.appendChild(error)
-  }
-
-  error.textContent = message
+function setError(message = "") {
+  const error = document.getElementById("login-error");
+  
+  error.textContent = message;
 }

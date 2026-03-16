@@ -1,18 +1,12 @@
-import { graphqlRequest } from "./graphql.js"
+import { graphqlRequest } from "./graphql.js";
 
+document.getElementById("audits").classList.add("active");
 
-document.getElementById("audits").classList.add("active")
-
-// ----------------------
-// Load audits
-// ----------------------
 export async function loadAudits(userId) {
-
-  const query = `
-  {
+  const query = `{
     audit(
-    where: { auditorId: { _eq: ${userId} } }
-    order_by: { createdAt: desc }
+      where: { auditorId: { _eq: ${userId} } }
+      order_by: { createdAt: asc }
     ) {
       id
       grade
@@ -25,196 +19,135 @@ export async function loadAudits(userId) {
         object { name }
       }
     }
-  }
-  `
+  }`;
 
-  const data = await graphqlRequest(query)
-  const audits = data.data.audit
+  const data = await graphqlRequest(query);
+  const audits = data.data.audit;
 
-  audits.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt))
+  const filteredAudits = [];
+  const seen = new Set(); // key = project-user-status
 
-  const seen = new Set()
+  let succeeded = 0, failed = 0, pending = 0, expired = 0;
 
-  const filteredAudits = []
-  const now = new Date()
-
-  let succeeded = 0
-  let failed = 0
-  let pending = 0
-  let expired = 0
+  // audits.sort((a, b) => new Date(a.createdAt) - new Date(b.createdAt));
 
   audits.forEach(audit => {
+    const captainId = audit.group.captainId;
+    if (captainId === userId) return;
 
-    const captainId = audit.group.captainId
-    if (captainId === userId) return
+    const project = audit.group.object.name;
+    const user = audit.group.captain.login;
 
-    const project = audit.group.object.name
-    const user = audit.group.captain.login
+    const status = getAuditStatus(audit);
 
-    const key = project + "-" + user
-    if (seen.has(key)) return
-    seen.add(key)
+    const key = `${project}-${user}-${status}`;
 
-    filteredAudits.push(audit)
+    if (status !== "SUCCEEDED" && seen.has(key)) return;
+    seen.add(key);
 
-    const grade = audit.grade
-    const end = new Date(audit.endAt)
+    filteredAudits.push({ ...audit, status });
 
-    if (grade !== null) {
-      if (grade >= 1) succeeded++
-      else failed++
-    } else if (end < now) {
-      expired++
-    } else {
-      pending++
-    }
+    // Count for graph
+    if (status === "SUCCEEDED") succeeded++;
+    else if (status === "FAILED") failed++;
+    else if (status === "PENDING") pending++;
+    else if (status === "EXPIRED") expired++;
+  });
 
-  })
+  filteredAudits.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
 
-  displayAudits(filteredAudits, userId)
+  displayAudits(filteredAudits);
+  drawAuditGraph({ succeeded, failed, pending, expired });
 
-  drawAuditGraph({
-    succeeded,
-    failed,
-    pending,
-    expired
-  })
-
-  const ratioStats = await getAuditRatio(userId)
-  displayAuditRatio(ratioStats)
-
+  const ratioStats = await getAuditRatio(userId);
+  displayAuditRatio(ratioStats);
 }
 
 // ----------------------
 // audit ratio
 // ----------------------
 async function getAuditRatio(userId) {
-
   const query = `
   {
     up: transaction_aggregate(
       where: { userId: { _eq: ${userId} }, type: { _eq: "up" } }
     ) {
-      aggregate {
-        sum { amount }
-      }
+      aggregate { sum { amount } }
     }
 
     down: transaction_aggregate(
       where: { userId: { _eq: ${userId} }, type: { _eq: "down" } }
     ) {
-      aggregate {
-        sum { amount }
-      }
+      aggregate { sum { amount } }
     }
   }
-  `
+  `;
 
-  const data = await graphqlRequest(query)
+  const data = await graphqlRequest(query);
 
-  const up = data.data.up.aggregate.sum.amount || 0
-  const down = data.data.down.aggregate.sum.amount || 0
+  const up = data.data.up.aggregate.sum.amount || 0;
+  const down = data.data.down.aggregate.sum.amount || 0;
+  const ratio = down === 0 ? 0 : (up / down).toFixed(2);
 
-  const ratio = down === 0 ? 0 : (up / down).toFixed(2)
-
-  return {
-    up,
-    down,
-    ratio
-  }
+  return { up, down, ratio };
 }
 
 function displayAuditRatio(stats) {
+  const container = document.getElementById("audit-ratio");
 
-  const container = document.getElementById("audit-ratio")
+  const done = stats.up;
+  const received = stats.down;
+  const total = done + received;
 
-  const done = stats.up
-  const received = stats.down
+  const donePercent = total ? (done / total) * 100 : 0;
+  const receivedPercent = total ? (received / total) * 100 : 0;
 
-  const total = done + received
-
-  const donePercent = total ? (done / total) * 100 : 0
-  const receivedPercent = total ? (received / total) * 100 : 0
-
-  const doneMB = (done / 1000000).toFixed(2)
-  const receivedMB = (received / 1000000).toFixed(2)
+  const doneMB = (done / 1000000).toFixed(2);
+  const receivedMB = (received / 1000000).toFixed(2);
 
   container.innerHTML = `
-  
-  
     <div>
-    <p class="audit-title">Audit Ratio</p>
+      <p class="audit-title">Audit Ratio</p>
       <div class="audit-ratio-value">${stats.ratio}</div>
     </div>
 
     <div class="audit-progress-row">
-
       <div class="audit-progress-label">Done</div>
-
       <div class="audit-track">
-        <div class="audit-fill done-fill"
-             style="width:${donePercent}%"></div>
+        <div class="audit-fill done-fill" style="width:${donePercent}%"></div>
       </div>
-
       <div class="audit-progress-value">${doneMB} MB</div>
-
     </div>
 
     <div class="audit-progress-row">
-
       <div class="audit-progress-label">Received</div>
-
       <div class="audit-track">
-        <div class="audit-fill received-fill"
-             style="width:${receivedPercent}%"></div>
+        <div class="audit-fill received-fill" style="width:${receivedPercent}%"></div>
       </div>
-
       <div class="audit-progress-value">${receivedMB} MB</div>
-
     </div>
-  `
+  `;
 }
 
 // ----------------------
 // Display audits
 // ----------------------
-
-function displayAudits(audits, userId) {
-
-  const container = document.getElementById("audit-list")
-
-  let total = 0
-
-  const rows = []
+function displayAudits(audits) {
+  const container = document.getElementById("audit-list");
+  let total = 0;
+  const rows = [];
 
   audits.forEach(audit => {
+    const project = audit.group.object.name;
+    const user = audit.group.captain.login;
 
-    const captainId = audit.group.captainId
-    if (captainId === userId) return
-
-    const project = audit.group.object.name
-    const user = audit.group.captain.login
-    const grade = audit.grade
-    const end = new Date(audit.endAt)
-    const now = new Date()
-
-    let status = ""
-
-    if (grade !== null) {
-      status = grade >= 1 ? "SUCCEEDED" : "FAILED"
-    }
-    else if (end < now) {
-      status = "EXPIRED"
-    }
-    else {
-      status = "PENDING"
-    }
+    const status = audit.status
 
     const statusClass =
       status === "SUCCEEDED" ? "status-succeeded" :
-        status === "FAILED" ? "status-failed" :
-          status === "PENDING" ? "status-pending" :
-            "status-expired"
+      status === "FAILED" ? "status-failed" :
+      status === "PENDING" ? "status-pending" :
+      "status-expired";
 
     rows.push(`
       <div class="audit-row">
@@ -222,11 +155,10 @@ function displayAudits(audits, userId) {
         <span>${user}</span>
         <span class="status ${statusClass}">${status}</span>
       </div>
-    `)
+    `);
 
-    total++
-
-  })
+    total++;
+  });
 
   container.innerHTML = `
     <div class="audit-header">
@@ -234,7 +166,21 @@ function displayAudits(audits, userId) {
       <span class="audit-total">Total: ${total}</span>
     </div>
     ${rows.join("")}
-  `
+  `;
+}
+
+function getAuditStatus(audit) {
+  const now = new Date()
+
+  if (audit.grade !== null) {
+    return audit.grade >= 1 ? "SUCCEEDED" : "FAILED"
+  }
+
+  if (new Date(audit.endAt) < now) {
+    return "EXPIRED"
+  }
+
+  return "PENDING"
 }
 
 // ----------------------
@@ -260,33 +206,34 @@ function drawAuditGraph(stats) {
 
   const max = Math.max(...data.map(d => d.value), 1);
 
-  // Internal Coordinate System (These stay constant)
-  const width = 90;          
-  const spacing = 50;        
-  const height = 250;        
-  const topOffset = 100;      
-  const leftOffset = 50;     
+  const width = 90;
+  const spacing = 50;
+  const height = 250;
+  const topOffset = 100;
+  const leftOffset = 50;
 
   const svgWidth = data.length * (width + spacing) + leftOffset * 2 - spacing;
   const svgHeight = height + topOffset + 70;
+  /* svgWidth
+  data.length: Number of bars to draw.
+  (width + spacing): Total horizontal space occupied by one bar plus the gap after it.
+  data.length * (width + spacing): Total width for all bars plus gaps.
+  + leftOffset * 2: Adds margin on both sides (left and right).
+  - spacing: Adjusts for the last extra spacing added after the last bar (since after the last bar, no need for extra spacing).
+  */
 
-  // KEY CHANGE: Use viewBox instead of width/height
-  // This tells the browser: "The internal map is X by Y, but scale it to fit the container."
   svg.setAttribute("viewBox", `0 0 ${svgWidth} ${svgHeight}`);
   svg.setAttribute("preserveAspectRatio", "xMidYMid meet");
-  
-  // Remove fixed dimensions so CSS can control them
+
+  //Delete any fixed pixel dimensions for responsivity
   svg.removeAttribute("width");
   svg.removeAttribute("height");
 
-  // ... (The rest of your drawing logic: TITLE, BAR, etc., remains exactly the same)
-  // ... (Keep your existing data.forEach loop here)
-  
-  // TITLE
+  //title
   const title = document.createElementNS("http://www.w3.org/2000/svg", "text");
   title.setAttribute("x", svgWidth / 2);
   title.setAttribute("y", 30);
-  title.setAttribute("text-anchor", "middle");
+  title.setAttribute("text-anchor", "middle"); //center the text horizontally
   title.setAttribute("font-size", "20");
   title.setAttribute("font-weight", "600");
   title.setAttribute("fill", "#344055");
@@ -295,7 +242,7 @@ function drawAuditGraph(stats) {
 
   data.forEach((d, i) => {
     const barHeight = (d.value / max) * height;
-    if (barHeight <= 0) return;
+    if (barHeight <= 0) return; //skip if the bar height is zero
 
     const x = leftOffset + i * (width + spacing);
     const y = topOffset + (height - barHeight);

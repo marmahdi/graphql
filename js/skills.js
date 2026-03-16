@@ -23,16 +23,14 @@ export async function loadSkills(userId) {
   drawSkillsGraph(skills)
 }
 
-// skills.js
-
 function organizeSkills(transactions) {
   const skills = {}
   transactions.forEach(t => {
-    // Reverted: Keep the hyphen (e.g., "skill_front-end" becomes "FRONT-END")
+
     const skillName = t.type.replace("skill_", "").toUpperCase().trim()
 
-    if (!skillName) return
-    if (!skills[skillName]) {
+    if (!skillName) return //e.g. empty string, null, etc
+    if (!skills[skillName]) { //checks if the skills object already has a key for the current skillName
       skills[skillName] = { amount: 0, projects: 0 }
     }
     skills[skillName].amount += t.amount || 0
@@ -45,7 +43,7 @@ function displaySkills(skills) {
   const container = document.getElementById("skills-list")
   container.innerHTML = ""
 
-  Object.entries(skills)
+  Object.entries(skills) //converts the skills object into an array of [key, value]
     .sort((a, b) => b[1].projects - a[1].projects)
     .forEach(([skill, data]) => {
       const div = document.createElement("div")
@@ -68,13 +66,12 @@ function drawSkillsGraph(skills) {
     .slice(0, 8);
 
   const vSize = 500;
-  svg.setAttribute("viewBox", `0 0 ${vSize} ${vSize}`);
-  svg.setAttribute("preserveAspectRatio", "xMidYMid meet");
+  svg.setAttribute("viewBox", `0 0 ${vSize} ${vSize}`); //defines the visible area of the SVG
+  svg.setAttribute("preserveAspectRatio", "xMidYMid meet"); //controls how the SVG content scales when the SVG element's size (width/height) differs from the viewBox
 
-  // --- 1. TITLE ---
   const title = document.createElementNS("http://www.w3.org/2000/svg", "text");
   title.setAttribute("x", vSize / 2);
-  title.setAttribute("y", 40); // Kept near top
+  title.setAttribute("y", 40); //near the top
   title.setAttribute("text-anchor", "middle");
   title.setAttribute("font-size", "24");
   title.setAttribute("font-weight", "700");
@@ -82,17 +79,15 @@ function drawSkillsGraph(skills) {
   title.textContent = "Skills Radar";
   svg.appendChild(title);
 
-  // --- 2. COORDINATES (Increased spacing from title) ---
   const centerX = vSize / 2;
-  const centerY = 290; // Pushed down to create more space from title
-  const radius = 140;  // Slightly reduced to fit comfortably with multi-line labels
+  const centerY = 290;
+  const radius = 140;
   const numSkills = entries.length;
   const angleStep = (Math.PI * 2) / numSkills;
 
   const topAmount = Math.max(...entries.map(([_, d]) => d.amount));
   const maxAmount = Math.ceil(topAmount * 1.1);
 
-  // Background circles
   for (let i = 1; i <= 5; i++) {
     const r = (i / 5) * radius;
     const circle = document.createElementNS("http://www.w3.org/2000/svg", "circle");
@@ -104,7 +99,6 @@ function drawSkillsGraph(skills) {
     svg.appendChild(circle);
   }
 
-  // Axes
   entries.forEach((_, i) => {
     const angle = i * angleStep - Math.PI / 2;
     const x = centerX + radius * Math.cos(angle);
@@ -118,7 +112,6 @@ function drawSkillsGraph(skills) {
     svg.appendChild(line);
   });
 
-  // Data Polygon
   const points = entries.map(([_, data], i) => {
     const angle = i * angleStep - Math.PI / 2;
     const r = (data.amount / maxAmount) * radius;
@@ -135,7 +128,6 @@ function drawSkillsGraph(skills) {
   polygon.setAttribute("stroke-linejoin", "round");
   svg.appendChild(polygon);
 
-  // --- 3. MULTI-LINE LABELS ---
   entries.forEach(([skill], i) => {
     const angle = i * angleStep - Math.PI / 2;
     const labelRadius = radius + 35;
@@ -143,11 +135,10 @@ function drawSkillsGraph(skills) {
     const y = centerY + labelRadius * Math.sin(angle);
 
     const text = document.createElementNS("http://www.w3.org/2000/svg", "text");
-    text.setAttribute("font-size", "12"); // Slightly smaller to accommodate hyphens
+    text.setAttribute("font-size", "12");
     text.setAttribute("font-weight", "700");
     text.setAttribute("fill", "#4a5568");
 
-    // Split ONLY by space. This keeps "FRONT-END" as one word on one line.
     const words = skill.split(" ");
 
     const lineHt = 14;

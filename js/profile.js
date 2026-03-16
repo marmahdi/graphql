@@ -26,14 +26,11 @@ function processProfile(user) {
 
   const attrs = user.attrs || {}
 
-  // Combine address fields
   const address = `
-House: ${safe(attrs.addressStreet)}, Road: ${safe(attrs.addressComplementStreet)},
-Block ${safe(attrs.addressPostalCode)}, City: ${safe(attrs.addressCity)}
+  House: ${safe(attrs.addressStreet)}, Road: ${safe(attrs.addressComplementStreet)},
+  Block ${safe(attrs.addressPostalCode)}, City: ${safe(attrs.addressCity)}
+  `.trim()
 
-`.trim()
-
-  // Combine emergency contact info
   const emergencyContact = attrs.emergencyAffiliation || "-"
     ? `Relationship: ${safe(attrs.emergencyAffiliation)}, Name: ${safe(attrs.emergencyFirstName)} ${safe(attrs.emergencyLastName)}, Phone: ${safe(attrs.emergencyTel)}`
     : "-"
@@ -76,7 +73,7 @@ Block ${safe(attrs.addressPostalCode)}, City: ${safe(attrs.addressCity)}
 }
 
 function displayProfile(data) {
-  // Set avatar based on gender (Keeping your original logic)
+
   const avatarImg = document.querySelector(".avatar img");
   if (data.gender.toLowerCase() === "male") {
     avatarImg.src = "/images/m-avatar.png";
@@ -93,7 +90,6 @@ function displayProfile(data) {
   const container = document.getElementById("profile-info");
   container.innerHTML = "";
 
-  // 1. Define the icons mapping (Pure SVG strings)
   const icons = {
     "Phone": '<svg viewBox="0 0 24 24"><path d="M6.62,10.79C8.06,13.62 10.38,15.94 13.21,17.38L15.41,15.18C15.69,14.9 16.08,14.82 16.43,14.93C17.55,15.3 18.75,15.5 20,15.5A1,1 0 0,1 21,16.5V20A1,1 0 0,1 20,21A17,17 0 0,1 3,4A1,1 0 0,1 4,3H7.5A1,1 0 0,1 8.5,4C8.5,5.25 8.7,6.45 9.07,7.57C9.18,7.92 9.1,8.31 8.82,8.59L6.62,10.79Z"/></svg>',
     "CPR": '<svg viewBox="0 0 24 24"><path d="M20,4H4A2,2 0 0,0 2,6V18A2,2 0 0,0 4,20H20A2,2 0 0,0 22,18V6A2,2 0 0,0 20,4M20,18H4V12H20V18M20,8H4V6H20V8M5,14H9V16H5V14Z"/></svg>',
@@ -108,7 +104,6 @@ function displayProfile(data) {
     "Company / Job Title": '<svg viewBox="0 0 24 24"><path d="M18,15H16V17H18M18,11H16V13H18M20,19H12V17H14V15H12V13H14V11H12V9H20M10,7H8V5H10M10,11H8V9H10M10,15H8V13H10M10,19H8V17H10M6,7H4V5H6M6,11H4V9H6M6,15H4V13H6M6,19H4V17H6M12,7V3H2V21H22V7H12Z"/></svg>'
   };
 
-  // 2. Separate standard fields from Address/Emergency
   const gridFields = [
     ["Phone", data.phone],
     ["Date of Birth", data.dob],
@@ -123,7 +118,6 @@ function displayProfile(data) {
     ["Company / Job Title", data.company]
   ];
 
-  // 3. Create the Grid Section
   const gridContainer = document.createElement("div");
   gridContainer.className = "profile-main-grid";
 
@@ -141,11 +135,9 @@ function displayProfile(data) {
   });
   container.appendChild(gridContainer);
 
-  // 4. Create the Bottom Section (Address & Emergency)
   const bottomSection = document.createElement("div");
   bottomSection.className = "profile-bottom-section";
 
-  // Address Card
   const addrCard = document.createElement("div");
   addrCard.className = "large-info-card address-card";
   const addrParts = data.address !== "-" ? data.address.split(',').map(s => s.trim()) : ["-"];
@@ -158,11 +150,10 @@ function displayProfile(data) {
       ${addrParts.map((p, i) => `<div class="list-item"><span class="dot dot-blue-${i + 1}"></span>${p}</div>`).join('')}
     </div>
 
-        <svg class="card-wave" viewBox="0 0 1440 320" preserveAspectRatio="none"><path fill="#e6ebf6" fill-opacity="1" d="M0,224L80,213.3C160,203,320,181,480,181.3C640,181,800,203,960,181.3C1120,160,1280,96,1360,64L1440,32L1440,320L1360,320C1280,320,1120,320,960,320C800,320,640,320,480,320C320,320,160,320,80,320L0,320Z"></path></svg>
+    <svg class="card-wave" viewBox="0 0 1440 320" preserveAspectRatio="none"><path fill="#e6ebf6" fill-opacity="1" d="M0,224L80,213.3C160,203,320,181,480,181.3C640,181,800,203,960,181.3C1120,160,1280,96,1360,64L1440,32L1440,320L1360,320C1280,320,1120,320,960,320C800,320,640,320,480,320C320,320,160,320,80,320L0,320Z"></path></svg>
 
   `;
 
-  // Emergency Card
   const emgCard = document.createElement("div");
   emgCard.className = "large-info-card emergency-card";
   const emgParts = data.emergencyContact !== "-" ? data.emergencyContact.split(',').map(s => s.trim()) : ["-"];
@@ -175,16 +166,18 @@ function displayProfile(data) {
       ${emgParts.map((p, i) => `<div class="list-item"><span class="dot dot-orange-${i + 1}"></span>${p}</div>`).join('')}
     </div>
 
-<svg class="card-wave" viewBox="0 0 1440 320" preserveAspectRatio="none">
-    <defs>
-        <!-- x2="100%" y2="0%" ensures a strong horizontal transition -->
-        <linearGradient id="grad-grey-clear" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" style="stop-color:#94a3b8; stop-opacity:1" /> <!-- Deep Slate Grey -->
-            <stop offset="100%" style="stop-color:#f8fafc; stop-opacity:1" /> <!-- Very Light Grey -->
-        </linearGradient>
-    </defs>
-    <path fill="url(#grad-grey-clear)" d="M0,160L60,170.7C120,181,240,203,360,192C480,181,600,139,720,133.3C840,128,960,160,1080,144C1200,128,1320,64,1380,32L1440,0L1440,320L1380,320C1320,320,1200,320,1080,320C960,320,840,320,720,320C600,320,480,320,360,320C240,320,120,320,60,320L0,320Z"></path>
-</svg>  `;
+    <svg class="card-wave" viewBox="0 0 1440 320" preserveAspectRatio="none">
+
+        <defs>
+            <linearGradient id="grad-grey-clear" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" style="stop-color:#94a3b8; stop-opacity:1" /> 
+                <stop offset="100%" style="stop-color:#f8fafc; stop-opacity:1" />
+            </linearGradient>
+        </defs>
+
+        <path fill="url(#grad-grey-clear)" d="M0,160L60,170.7C120,181,240,203,360,192C480,181,600,139,720,133.3C840,128,960,160,1080,144C1200,128,1320,64,1380,32L1440,0L1440,320L1380,320C1320,320,1200,320,1080,320C960,320,840,320,720,320C600,320,480,320,360,320C240,320,120,320,60,320L0,320Z"></path>
+    </svg> 
+  `;
 
   bottomSection.appendChild(addrCard);
   bottomSection.appendChild(emgCard);
@@ -200,14 +193,3 @@ function formatDate(date) {
   const d = new Date(date)
   return isNaN(d) ? "-" : d.toLocaleDateString()
 }
-
-
-// <svg class="card-wave" viewBox="0 0 1440 320" preserveAspectRatio="none">
-// <defs>
-//         <linearGradient id="grad-grey" x1="0%" y1="0%" x2="100%" y2="100%">
-//             <stop offset="0%" style="stop-color:#e8e4e8;stop-opacity:1" />
-//             <stop offset="100%" style="stop-color:#f2f2f7;stop-opacity:1" />
-//         </linearGradient>
-//     </defs>
-//     <path fill="url(#grad-grey)" d="M0,192L48,181.3C96,171,192,149,288,165.3C384,181,480,235,576,250.7C672,267,768,245,864,208C960,171,1056,117,1152,90.7C1248,64,1344,64,1392,64L1440,64L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>
-
